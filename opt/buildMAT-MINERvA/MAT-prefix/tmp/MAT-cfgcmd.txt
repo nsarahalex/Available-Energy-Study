@@ -1,0 +1,1 @@
+cmd='/cvmfs/larsoft.opensciencegrid.org/spack-v0.22.0-fermi/opt/spack/linux-almalinux9-x86_64_v2/gcc-11.4.1/cmake-3.27.9-wjtfqw364p5ht46cu2rvpsjeopzdp3g2/bin/cmake;-DCMAKE_INSTALL_PREFIX:PATH=/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt;-DCMAKE_BUILD_TYPE:STRING=Release;-GUnix Makefiles;-S;<SOURCE_DIR><SOURCE_SUBDIR>;-B;<BINARY_DIR>'

@@ -1,0 +1,13 @@
+/exp/minerva/app/users/nalex/nccoh/CC-NuE-XSec/opt/bin/setup_GENIEXSecExtract.sh
+/exp/minerva/app/users/nalex/nccoh/CC-NuE-XSec/opt/lib/cmake/GENIEXSecExtract/GENIEXSecExtractConfig.cmake
+/exp/minerva/app/users/nalex/nccoh/CC-NuE-XSec/opt/lib/cmake/GENIEXSecExtract/GENIEXSecExtractConfigVersion.cmake
+/exp/minerva/app/users/nalex/nccoh/CC-NuE-XSec/opt/include/GENIEXSecExtract/XSec.h
+/exp/minerva/app/users/nalex/nccoh/CC-NuE-XSec/opt/include/GENIEXSecExtract/XSecLooper.h
+/exp/minerva/app/users/nalex/nccoh/CC-NuE-XSec/opt/include/GENIEXSecExtract/ChainWrapper.h
+/exp/minerva/app/users/nalex/nccoh/CC-NuE-XSec/opt/include/GENIEXSecExtract/TreeWrapper.h
+/exp/minerva/app/users/nalex/nccoh/CC-NuE-XSec/opt/lib/libGENIEXSecExtract.so
+/exp/minerva/app/users/nalex/nccoh/CC-NuE-XSec/opt/lib/cmake/GENIEXSecExtract/GENIEXSecExtractTargets.cmake
+/exp/minerva/app/users/nalex/nccoh/CC-NuE-XSec/opt/lib/cmake/GENIEXSecExtract/GENIEXSecExtractTargets-release.cmake
+/exp/minerva/app/users/nalex/nccoh/CC-NuE-XSec/opt/bin/runXSecLooper_CCQENuInclusive
+/exp/minerva/app/users/nalex/nccoh/CC-NuE-XSec/opt/bin/runCCIncForMultiNeutron
+/exp/minerva/app/users/nalex/nccoh/CC-NuE-XSec/opt/bin/runCCIncForNuEMEC

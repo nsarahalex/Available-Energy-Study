@@ -1,0 +1,3 @@
+/pnfs/minerva/persistent/users/shenry/SpecialSample_me6d_Remerged/NuECCQE_mc_AnaTuple_run00122566_Playlist.root
+/pnfs/minerva/persistent/users/shenry/SpecialSample_me6d_Remerged/NuECCQE_mc_AnaTuple_run00122567_Playlist.root
+/pnfs/minerva/persistent/users/shenry/SpecialSample_me6d_Remerged/NuECCQE_mc_AnaTuple_run00122565_Playlist.root

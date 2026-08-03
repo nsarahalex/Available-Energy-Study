@@ -1,0 +1,13 @@
+# Target labels
+ MAT
+# Source files and their labels
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/CMakeFiles/MAT
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/CMakeFiles/MAT.rule
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/CMakeFiles/MAT-complete.rule
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/MAT-prefix/src/MAT-stamp/MAT-build.rule
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/MAT-prefix/src/MAT-stamp/MAT-configure.rule
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/MAT-prefix/src/MAT-stamp/MAT-download.rule
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/MAT-prefix/src/MAT-stamp/MAT-install.rule
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/MAT-prefix/src/MAT-stamp/MAT-mkdir.rule
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/MAT-prefix/src/MAT-stamp/MAT-patch_disconnected.rule
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/MAT-prefix/src/MAT-stamp/MAT-update_disconnected.rule

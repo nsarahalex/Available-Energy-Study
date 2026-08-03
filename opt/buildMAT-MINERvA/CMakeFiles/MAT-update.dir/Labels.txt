@@ -1,0 +1,8 @@
+# Target labels
+ MAT
+# Source files and their labels
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/CMakeFiles/MAT-update
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/CMakeFiles/MAT-update.rule
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/MAT-prefix/src/MAT-stamp/MAT-update.rule
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/MAT-prefix/src/MAT-stamp/MAT-download.rule
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/MAT-prefix/src/MAT-stamp/MAT-mkdir.rule

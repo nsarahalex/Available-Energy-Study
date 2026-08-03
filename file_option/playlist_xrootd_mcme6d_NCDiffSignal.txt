@@ -1,0 +1,1 @@
+root://fndca1.fnal.gov:1094///pnfs/fnal.gov/usr/minerva/persistent/users/shenry/NuECCQE/NCDiffSignal/mcme6d_merged/NuECCQE_mc_AnaTuple_run00122565_Playlist.root

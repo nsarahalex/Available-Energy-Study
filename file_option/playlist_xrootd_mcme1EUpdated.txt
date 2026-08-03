@@ -1,0 +1,17 @@
+root://fndca1.fnal.gov:1094///pnfs/fnal.gov/usr/minerva/persistent/users/shenry/FullFHC/mcme1E_merged/NuECCQE_mc_AnaTuple_run00111351_Playlist.root
+root://fndca1.fnal.gov:1094///pnfs/fnal.gov/usr/minerva/persistent/users/shenry/FullFHC/mcme1E_merged/NuECCQE_mc_AnaTuple_run00111353_Playlist.root
+root://fndca1.fnal.gov:1094///pnfs/fnal.gov/usr/minerva/persistent/users/shenry/FullFHC/mcme1E_merged/NuECCQE_mc_AnaTuple_run00111336_Playlist.root
+root://fndca1.fnal.gov:1094///pnfs/fnal.gov/usr/minerva/persistent/users/shenry/FullFHC/mcme1E_merged/NuECCQE_mc_AnaTuple_run00111354_Playlist.root
+root://fndca1.fnal.gov:1094///pnfs/fnal.gov/usr/minerva/persistent/users/shenry/FullFHC/mcme1E_merged/NuECCQE_mc_AnaTuple_run00111340_Playlist.root
+root://fndca1.fnal.gov:1094///pnfs/fnal.gov/usr/minerva/persistent/users/shenry/FullFHC/mcme1E_merged/NuECCQE_mc_AnaTuple_run00111346_Playlist.root
+root://fndca1.fnal.gov:1094///pnfs/fnal.gov/usr/minerva/persistent/users/shenry/FullFHC/mcme1E_merged/NuECCQE_mc_AnaTuple_run00111372_Playlist.root
+root://fndca1.fnal.gov:1094///pnfs/fnal.gov/usr/minerva/persistent/users/shenry/FullFHC/mcme1E_merged/NuECCQE_mc_AnaTuple_run00111341_Playlist.root
+root://fndca1.fnal.gov:1094///pnfs/fnal.gov/usr/minerva/persistent/users/shenry/FullFHC/mcme1E_merged/NuECCQE_mc_AnaTuple_run00111347_Playlist.root
+root://fndca1.fnal.gov:1094///pnfs/fnal.gov/usr/minerva/persistent/users/shenry/FullFHC/mcme1E_merged/NuECCQE_mc_AnaTuple_run00111331_Playlist.root
+root://fndca1.fnal.gov:1094///pnfs/fnal.gov/usr/minerva/persistent/users/shenry/FullFHC/mcme1E_merged/NuECCQE_mc_AnaTuple_run00111368_Playlist.root
+root://fndca1.fnal.gov:1094///pnfs/fnal.gov/usr/minerva/persistent/users/shenry/FullFHC/mcme1E_merged/NuECCQE_mc_AnaTuple_run00111352_Playlist.root
+root://fndca1.fnal.gov:1094///pnfs/fnal.gov/usr/minerva/persistent/users/shenry/FullFHC/mcme1E_merged/NuECCQE_mc_AnaTuple_run00111358_Playlist.root
+root://fndca1.fnal.gov:1094///pnfs/fnal.gov/usr/minerva/persistent/users/shenry/FullFHC/mcme1E_merged/NuECCQE_mc_AnaTuple_run00111327_Playlist.root
+root://fndca1.fnal.gov:1094///pnfs/fnal.gov/usr/minerva/persistent/users/shenry/FullFHC/mcme1E_merged/NuECCQE_mc_AnaTuple_run00111348_Playlist.root
+root://fndca1.fnal.gov:1094///pnfs/fnal.gov/usr/minerva/persistent/users/shenry/FullFHC/mcme1E_merged/NuECCQE_mc_AnaTuple_run00111363_Playlist.root
+root://fndca1.fnal.gov:1094///pnfs/fnal.gov/usr/minerva/persistent/users/shenry/FullFHC/mcme1E_merged/NuECCQE_mc_AnaTuple_run00111332_Playlist.root

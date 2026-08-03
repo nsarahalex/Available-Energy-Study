@@ -1,0 +1,4 @@
+/pnfs/minerva/persistent/users/shenry/Extended2p2h/mcme6B_merged/NuECCQE_mc_AnaTuple_run00122243_Playlist.root
+/pnfs/minerva/persistent/users/shenry/Extended2p2h/mcme6B_merged/NuECCQE_mc_AnaTuple_run00122240_Playlist.root
+/pnfs/minerva/persistent/users/shenry/Extended2p2h/mcme6B_merged/NuECCQE_mc_AnaTuple_run00122242_Playlist.root
+/pnfs/minerva/persistent/users/shenry/Extended2p2h/mcme6B_merged/NuECCQE_mc_AnaTuple_run00122241_Playlist.root

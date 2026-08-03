@@ -1,0 +1,170 @@
+import ROOT
+import PlotUtils
+from config.AnalysisConfig import AnalysisConfig
+from tools import Utilities, PlotTools
+from tools.PlotLibrary import PLOT_SETTINGS
+from config.SystematicsConfig import USE_NUE_CONSTRAINT,CONSOLIDATED_ERROR_GROUPS,DETAILED_ERROR_GROUPS,AnaNuPDG
+from config import DrawingConfig
+from config.CutConfig import NEUTRINO_ENERGY_RANGE,FIDUCIAL_Z_RANGE,FIDUCIAL_APOTHEM
+from functools import partial
+
+import numpy as np
+
+ROOT.TH1.AddDirectory(False)
+ROOT.gROOT.SetBatch(True)
+
+USE_BIGNUE = True
+threshold = 100 if USE_BIGNUE else 1
+TARGET_UTILS = PlotUtils.TargetUtils.Get()
+warping_errorband = ["fsi_weight","SuSA_Valencia_Weight","MK_model","LowQ2Pi_Joint","LowQ2Pi_NUPI0","LowQ2Pi_None"]
+#warping_errorband = ["SuSA_Valencia_Weight"]
+
+def GetXSectionHistogram(unfolded,efficiency,is_mc):
+    #divide by efficiency
+    efficiency.AddMissingErrorBandsAndFillWithCV(unfolded)
+    unfolded.Divide(unfolded,efficiency)
+    return unfolded
+
+def GetPOTScale(data_path,mc_path):
+    pots = [None,None]
+    for i,t in enumerate(["data","mc"]):
+        path = [data_path,mc_path][i]
+        try:
+            pots[i]= getPOTFromFile(path) or getPOT(playlist,t,ntuple_tag)
+        except KeyError:
+            pots[i]=None
+    pot_scale = pots[0]/pots[1] if pots.count(None) == 0 else 1.0
+    print(pot_scale)
+    return pot_scale
+
+def getPOTFromFile(filename):
+    metatree = ROOT.TChain("Meta")
+    if metatree.Add(filename,-1):
+        return ROOT.PlotUtils.POTCounter().getPOTfromTChain(metatree)
+    else:
+        return None
+
+def BinNormalize(hist):
+    bin_sizes = hist.Clone()
+    bin_sizes.ClearAllErrorBands()
+    bin_sizes.Reset()
+    
+    xaxis = hist.GetXaxis()
+    for i in range(hist.GetNbinsX()):
+        bin_sizes.SetBinContent(i+1,xaxis.GetBinLowEdge(i+2)-xaxis.GetBinLowEdge(i+1))
+    bin_sizes.AddMissingErrorBandsAndFillWithCV(hist)
+    #bin_sizes.Print("all")
+    hist.Divide(hist,bin_sizes)
+    return hist
+
+def Integral(hist):
+    integral = 0
+    errors = np.zeros(hist.GetNbinsX())
+    for i in range(hist.GetNbinsX()):
+        integral += hist.GetBinContent(i+1)*(hist.GetXaxis().GetBinLowEdge(i+2)-hist.GetXaxis().GetBinLowEdge(i+1))
+        errors[i] = hist.GetBinError(i+1)*(hist.GetXaxis().GetBinLowEdge(i+2)-hist.GetXaxis().GetBinLowEdge(i+1))
+    error = np.sqrt(np.sum(np.square(errors)))
+    return integral,error
+
+def TotalXSecPrinter(stat_hist,sys_hist,name):
+    integral,stat_error = Integral(stat_hist)
+    sys_integral,total_error = Integral(sys_hist)
+    print("The integral of the",name,"cross section is",integral,"the stat error is",stat_error,"the sys error is",np.sqrt(total_error**2 - stat_error**2))
+
+
+playlist = AnalysisConfig.playlist
+unfoldedFile = ROOT.TFile.Open("/exp/minerva/data/users/nalex/nu_e/"+str(playlist)+"_unfolded.root","READ")
+pion_matrix_hist = unfoldedFile.pionE_recovered.Clone()
+
+mc_path = "/exp/minerva/app/users/nalex/nccoh/NCCoh-X-Sec/tools/kin_dist_mc"+str(playlist)+"_collab1_fspline.root"
+mc_file = ROOT.TFile.Open(mc_path)
+data_path = "/exp/minerva/app/users/nalex/nccoh/NCCoh-X-Sec/tools/kin_dist_data"+str(playlist)+"_collab1_fspline.root"
+data_file = ROOT.TFile.Open(data_path)
+pot_scale = GetPOTScale(data_path,mc_path)
+
+pion_sim_hist = mc_file.PiZeroE_NCCohPi0.Clone()
+print(pot_scale)
+pion_sim_hist.Scale(pot_scale)
+
+
+true_pionE = mc_file.true_pizeroE.Clone()
+true_pionE.Scale(pot_scale)
+#true_pionE.Scale(1,"width")
+#print(true_pionE.Print("All"))
+
+efficiencyFile = ROOT.TFile.Open("/exp/minerva/data/users/nalex/nu_e/"+str(playlist)+"_calculatedEfficiency.root")
+pion_efficiency = efficiencyFile.pion_efficiency.Clone()
+
+unfoldedFile.Close()
+efficiencyFile.Close()
+
+
+pion_matrix_xsec = GetXSectionHistogram(pion_matrix_hist,pion_efficiency,False)
+pion_sim_xsec = GetXSectionHistogram(pion_sim_hist,pion_efficiency,True)
+
+#pion_sim_xsec.Scale(1,"width")
+#print(pion_sim_xsec.Print("All"))
+
+for h in [pion_matrix_xsec,pion_sim_xsec]:
+    h.Scale(1,"width")
+##for e in warping_errorband:
+##    pion_matrix_xsec.PopVertErrorBand(e)
+
+
+outPath = "/exp/minerva/data/users/nalex/nu_e/"+str(playlist)+"_data_efficiency_corrected.root"
+outFile = ROOT.TFile.Open(outPath,"RECREATE")
+
+pion_canvas = ROOT.TCanvas("c2","c2",1600,1200)
+
+pion_recovered_err = pion_matrix_xsec.GetCVHistoWithError()
+TotalXSecPrinter(pion_matrix_xsec,pion_recovered_err,"Pion Matrix")
+
+pion_recovered_err.SetMarkerStyle(21)
+pion_recovered_err.SetMarkerSize(1.5)
+pion_recovered_err.SetMarkerColor(4)
+pion_recovered_err.SetLineColor(9)
+pion_recovered_err.SetMaximum(max([pion_matrix_xsec.GetMaximum(),pion_sim_xsec.GetMaximum()])*1.25)
+#pion_recovered_err.SetMinimum(min([pion_matrix_xsec.GetMaximum(),pion_sim_xsec.GetMinimum()])/3)
+pion_recovered_err.GetXaxis().SetTitle("Pion Energy (GeV)")
+pion_recovered_err.GetXaxis().SetTitleFont(62)
+pion_recovered_err.GetXaxis().SetTitleSize(0.045)
+pion_recovered_err.GetYaxis().SetTitle("Efficiency corrected")
+pion_recovered_err.GetYaxis().SetTitleFont(62)
+pion_recovered_err.GetYaxis().SetTitleSize(0.045)
+pion_recovered_err.SetTitle("Data, True pionE from data unfolding")
+pion_recovered_err.SetLabelFont(62,"xyz")
+pion_recovered_err.SetLineWidth(4)
+
+pion_sim_err = pion_sim_xsec.GetCVHistoWithError()
+pion_sim_err.SetMarkerStyle(20)
+pion_sim_err.SetMarkerSize(2.5)
+pion_sim_err.SetMarkerColor(8)
+pion_sim_err.SetLineColor(8)
+pion_sim_err.SetTitle("Simulation,PiZeroE_NCCohPi0")
+pion_sim_err.SetLineWidth(4)
+
+pion_recovered_err.Draw("MIN0 E0")
+pion_sim_err.Draw("SAME E0")
+pion_legend = ROOT.gPad.BuildLegend(0.3,0.7,0.6,0.85)
+pion_legend.SetTextFont(62)
+pion_legend.SetTextSize(0.035)
+pion_legend.SetBorderSize(0)
+pion_canvas.Print("/exp/minerva/app/users/nalex/nccoh/NCCoh-X-Sec/results_storage/BWN_data_Efficiency_corrected_"+str(playlist)+".png","png")
+
+pion_canvas.SetLogy()
+pion_canvas.Print("/exp/minerva/app/users/nalex/nccoh/NCCoh-X-Sec/results_storage/BWN_data_Efficiency_corrected_"+str(playlist)+"_log.png","png")
+
+
+X_Sec_error_canvas = ROOT.TCanvas("c1","c1",1600,1200)
+PlotTools.updatePlotterErrorGroup(CONSOLIDATED_ERROR_GROUPS)
+PlotTools.MakeErrPlot(pion_matrix_xsec)
+PlotTools.MNVPLOTTER.axis_maximum = 0.2
+X_Sec_error_canvas.Print("/exp/minerva/app/users/nalex/nccoh/NCCoh-X-Sec/results_storage/BWN_data_Efficiency_corrected_error"+str(playlist)+".png","png")
+
+pion_matrix_xsec.Write()
+pion_sim_xsec.Write()
+
+
+
+outFile.Close()
+

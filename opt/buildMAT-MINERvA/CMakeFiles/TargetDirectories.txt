@@ -1,0 +1,13 @@
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/CMakeFiles/MAT.dir
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/CMakeFiles/MAT-update.dir
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/CMakeFiles/MAT-MINERvA.dir
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/CMakeFiles/MAT-MINERvA-update.dir
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/CMakeFiles/UnfoldUtils.dir
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/CMakeFiles/UnfoldUtils-update.dir
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/CMakeFiles/update.dir
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/CMakeFiles/edit_cache.dir
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/CMakeFiles/rebuild_cache.dir
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/CMakeFiles/list_install_components.dir
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/CMakeFiles/install.dir
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/CMakeFiles/install/local.dir
+/exp/minerva/app/users/nalex/nccoh/Eavail_AL9/opt/buildMAT-MINERvA/CMakeFiles/install/strip.dir
