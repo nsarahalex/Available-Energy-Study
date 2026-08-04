@@ -1123,7 +1123,7 @@ def GetAllSystematicsUniverses(chain,is_data,is_pc =False,exclude=None,playlist=
 #           RPA universe:
             universes.extend(RPAUniverse.GetSystematicsUniverses(chain ))
 #
-#            LowQ2PionUniverse
+#           LowQ2PionUniverse
             universes.extend(LowQ2PionUniverse.GetSystematicsUniverses(chain))
 #           universes.extend(LowQ2PionUniverseAlt.GetSystematicsUniverses(chain ))
 
@@ -1150,10 +1150,11 @@ def GetAllSystematicsUniverses(chain,is_data,is_pc =False,exclude=None,playlist=
 
 #           Lateral Universes:
 #           Electron momentum universe
-#           Electron energy universe
             universes.extend(ElectronEnergyShiftUniverse.GetSystematicsUniverses(chain ))
 #           Electron angle universe
             universes.extend(ElectronAngleShiftUniverse.GetSystematicsUniverses(chain ))
+            #Electron energy scale universe
+            universes.extend(ElectronEnergyScaleUniverse.GetSystematicsUniverses(chain))
 #
 #           beam angle shift universe
             universes.extend(BeamAngleShiftUniverse.GetSystematicsUniverses(chain ))
