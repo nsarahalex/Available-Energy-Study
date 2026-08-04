@@ -368,81 +368,6 @@ colors = [
 ]
 
 
-"""
-Categories["CCQElike"]={
-    "title" : "CCQElike #nu_{e}",
-    #"cate":{"CCNuEQE","CCNuEDelta","CCNuEDIS","CCNuE2p2h","CCNuE","NonPhaseSpace"},
-    "color": COLORS[0]
-}
-
-Categories["notCCQElike"]= {
-    "title": "notCCQElike #nu_{e}",
-    #"cate" : {"CCPi0","CCOther"},
-    "color" : COLORS[1]
-}
-
-Categories["NCDiff"] = {
-     "title":"NC Diffractive #pi^{0}",
-     "color" : COLORS[2]
-}
-
-Categories["CCPi0"]= {
-    "title":"Not #nu_{e} CC #pi^{0}", 
-    "color" : COLORS[3]
-}
-
-#Categories["CCPi0mid"]= {
-#    "title": "Not #nu_{e} CC #pi^{0} Pi0",
-#    "color" : COLORS[6]
-#}
-#Categories["CCPi0high"]= {  #added for Eavail
-#    "title": "Not #nu_{e} CC #pi^{0} Excluded",
-#    "color" : COLORS[2]
-#}
-
-Categories["NCCohPi0"]= {
-    "title": "NC Coherent #pi^{0}",
-    "color" : COLORS[4]
-}
-Categories["NCPi0"]= {
-    "title": "NC Non-Coherent #pi^{0}",
-    "color" : COLORS[5]
-}
-Categories["CCPi0"]= {
-    "title": "Not #nu_{e} CC #pi^{0}",
-    "color" : COLORS[3]
-}
-Categories["NuEElastic"] = {
-    "title":"#nu + e elastic",
-    "color" : COLORS[6]
-}
-
-#Categories["Other"] = {
-#    "title":"Others",
-#    "cate" : {"Other","NonFiducial","NonPhaseSpace"},
-#    "color" : COLORS[7]
-#}
-Categories["NonPhaseSpace"] = {
-    "title":"NonPhaseSpace",
-    #"cate" : "Other",
-    "color" : ROOT.kMagenta
-}
-Categories["NonFiducial"] = {
-    "title":"NonFiducial",
-    #"cate" : "NonFiducial",
-    "color" : ROOT.kCyan
-}
-Categories["NuEElastic"] = {
-    "title":"NuEElastic",
-    #"cate" : "NuEElastic",
-    "color" : ROOT.kRed
-}
-Categories["Other"] = {
-    "title":"Other",
-    #"cate" : "NuEElastic",
-    "color" : ROOT.kGray
-}
-"""
 Categories["NCCohPi0"]= {
     "title": "NC Coherent #pi^{0}",
     "color" : colors[5], #COLORS[4],
@@ -507,65 +432,13 @@ Categories["Other"] = {
      "style" : 1001
 }
 
-#SignalDecomposition = {
-#    "CCNuEQE" :
-#    {
-#        "title" : "CC #nu_{e}-QE",
-#        "color": COLORS[0]
-#    },
-#    "CCNuEDelta" : {
-#        "title" : "CC #nu_{e}-Delta",
-#        "color": COLORS[1]
-#    },
-#    "CCNuEDIS" : {
-#        "title" : "CC #nu_{e}-DIS",
-#        "title" : "CC #nu_{e}-DIS",
-#        "color": COLORS[2]
-#    },
-#    "CCNuE2p2h" : {
-#        "title" : "CC #nu_{e}-2p2h",
-#        "color": COLORS[3]
-#    },
-#    "Background" : {
-#        "title" : "Backgrounds",
-#        "cate": {"CCPi0","CCOther","NCCOH","NCPi0","NCOther","NuEElastic","Other","CCNuEAntiNu"},
-#        "color": COLORS[4]
-#    }
-    #     "title" : "CC #bar{#nu_{e}}",
-    #     "color": COLORS[4]
-    # }
-#}
-
-#make sure all categories have a color and a name
-#assert set(INT_COLORS.keys())==set(INT_NAMES.keys())
 
 HISTS_TO_MAKE = [
-#    "Neutrino Energy",
-    "Inline Upstream Energy v/s Inline Upstream Energy Weighted Position",
     "True Visible Energy",
-#    "Inline Upstream Energy Weighted Position",  #Nadded
-    "PiZeroE",
-#    "PiZero E Coherent",
-#    "Q0",
-#    "Lepton Pt",
     "Visible Energy",
-#    "Q0 Migration",
-    "Visible Energy Migration",
-#    "Psi",
-    "Front dEdX",
     "Lepton Energy",
-    "Lepton Theta",    #N added
-    "Inline Upstream Energy",    #N added
-    "Electron Energy vs Pion Energy",
-    "True Signal Pi Zero Energy",
-    "Epi(1-cos(pi))",
-    "Vertex Z",
-    "Vertex Apothem",
-    "True Signal Z Vertex",
-    "True Signal Vertex Apothem",
     "trueEavail_vs_recoEavail_truth_tag",
     "trueEavail_vs_recoEavail_resolution_tag",
     "LeptonEnergy_vs_AvailableEnergy",
     "Visible Energy Migration",
-    #"SideExitingMuonEnergy",
 ]

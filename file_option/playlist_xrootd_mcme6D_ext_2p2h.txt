@@ -1,4 +1,0 @@
-root://fndca1.fnal.gov:1094///pnfs/fnal.gov/usr/minerva/persistent/users/shenry/Extended2p2h/mcme6D_merged/NuECCQE_mc_AnaTuple_run00122566_Playlist.root
-root://fndca1.fnal.gov:1094///pnfs/fnal.gov/usr/minerva/persistent/users/shenry/Extended2p2h/mcme6D_merged/NuECCQE_mc_AnaTuple_run00122567_Playlist.root
-root://fndca1.fnal.gov:1094///pnfs/fnal.gov/usr/minerva/persistent/users/shenry/Extended2p2h/mcme6D_merged/NuECCQE_mc_AnaTuple_run00122565_Playlist.root
-root://fndca1.fnal.gov:1094///pnfs/fnal.gov/usr/minerva/persistent/users/shenry/Extended2p2h/mcme6D_merged/NuECCQE_mc_AnaTuple_run00122568_Playlist.root

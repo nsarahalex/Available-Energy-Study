@@ -16,34 +16,6 @@ ROOT.TH1.AddDirectory(False)
 print(AnalysisConfig.ntuple_tag)
 SelectionFilesRegex = "(kin|truth)_dist_(data|mc)(.+)_"+ AnalysisConfig.selection_tag+"_"+AnalysisConfig.ntuple_tag+"(_[0-9]+)?\.root"
 
-#def AddOneFile(input_string,output_string, pot_scale):
-#    print("pot_scale=", pot_scale)
-#    input_file = ROOT.TFile.Open(input_string)
-#    output_file = ROOT.TFile.Open(output_string,"UPDATE")
-#    keylist = input_file.GetListOfKeys()
-#    for key in keylist:
-#        hist = input_file.Get(key.GetName())
-#        #hist.SetDirectory(None)
-#        if isinstance(hist,ROOT.TTree):
-#            continue
-#        print(hist)
-#        hist.Scale(pot_scale)
-#        output_hist = output_file.Get(hist.GetName())
-#        if output_hist:
-#            output_hist.Add(hist)
-#        else:
-#            output_hist = hist.Clone()
-#        output_hist.Write("",ROOT.TObject.kOverwrite)
-#        del hist
-
-#    keylist.Clear()
-#    del keylist
-#    input_file.Clear()
-#    input_file.Close()
-#    output_file.Close()
-#    del input_file
-#    del output_file
-#    print("done a file")
 
 
 def AddOneFile(input_string,output_string, pot_scale):

@@ -1,1 +1,3 @@
 results/*.root
+plot/*
+results_storage/*

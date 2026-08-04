@@ -1,7 +1,0 @@
-/pnfs/minerva/persistent/users/shenry/SpecialSample_me6g_Remerged/NuECCQE_mc_AnaTuple_run00123113_Playlist.root
-/pnfs/minerva/persistent/users/shenry/SpecialSample_me6g_Remerged/NuECCQE_mc_AnaTuple_run00123110_Playlist.root
-/pnfs/minerva/persistent/users/shenry/SpecialSample_me6g_Remerged/NuECCQE_mc_AnaTuple_run00123116_Playlist.root
-/pnfs/minerva/persistent/users/shenry/SpecialSample_me6g_Remerged/NuECCQE_mc_AnaTuple_run00123109_Playlist.root
-/pnfs/minerva/persistent/users/shenry/SpecialSample_me6g_Remerged/NuECCQE_mc_AnaTuple_run00123111_Playlist.root
-/pnfs/minerva/persistent/users/shenry/SpecialSample_me6g_Remerged/NuECCQE_mc_AnaTuple_run00123101_Playlist.root
-/pnfs/minerva/persistent/users/shenry/SpecialSample_me6g_Remerged/NuECCQE_mc_AnaTuple_run00123112_Playlist.root

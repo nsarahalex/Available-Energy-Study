@@ -16,11 +16,11 @@ import PlotUtils
 import ctypes
 
 from config import SystematicsConfig
-from tools import Utilities
+from tools import KinematicsCalculator, Utilities
 from collections import OrderedDict
 from tools import pcweight
-#from tools.AlexWeights import GetAlexWeights
-#from tools.NimmyWeights import GetAlexWeights
+from tools.EventClassification import EventClassifier
+
 OneSigmaShift = [-1.0,1.0]
 M_e = 0.511 # MeV
 M_mu =  105.658 #MeV
@@ -298,6 +298,7 @@ class CVUniverse():
             self.weight = self.GetStandardWeight()#self.weight = self.GetModelWeight() if self.is_pc else self.GetStandardWeight()
         if bkgtuning or self.nsigma is None:
             if self.tuning_weight is None:
+                #print("tuning_weight=",self.pcweighter.GetWeight(self))
                 self.tuning_weight = self.pcweighter.GetWeight(self)
             return self.weight *self.tuning_weight
         else:
@@ -312,9 +313,10 @@ class CVUniverse():
         weight *= self.GetRPAWeight()
         weight *= self.GetMyLowQ2PiWeight()
         weight *= self.GetGeantHadronWeight() # Disable if doing closure test
-#        weight *= self.GetAlexWeight() # Disable if doing closure test
 
-        if weight < 0: weight = 0.1 # No negative weights, that would be dumb
+        #if weight < 0: 
+        #    print(weight)
+        #    weight = 0.1 # No negative weights, that would be dumb
 
         return weight
 
@@ -392,6 +394,7 @@ class CVUniverse():
             # CCnue fit parameters
             #t0x=0.0001096,  t1x=8.982e-06,
             #t0y=0.0004818,  t1y=1.563e-05,
+
             # NEW p8 coefficients
             t0x=0.000486, t1x=1.392e-05,
             t0y=0.0008169,  t1y=1.969e-05,
@@ -587,10 +590,6 @@ class CVUniverse():
         return max(0,fuzz) * SystematicsConfig.AVAILABLE_E_CORRECTION
 
 
-    def GetAlexWeight(self): #Weights custom added by Alex with his matrix svd thing
-        alexweight = GetAlexWeights(self)
-        return alexweight
-
     def GetLeakageCorrection(self):
         return SystematicsConfig.LEAKAGE_CORRECTION(self.ElectronEnergyRaw()) + (SystematicsConfig.LEAKAGE_BIAS if self.nsigma is None else 0)
 
@@ -632,61 +631,6 @@ class CVUniverse():
             total+=dedx[i]
         return outer/total 
 
-    # def GetLLR(self):
-    #     if CVUniverse.LLR is not None:
-    #         return CVUniverse.LLR
-    #     else:
-    #         CVUniverse.LLR = self.CalculateLLR()
-    #         return CVUniverse.LLR
-
-    # def CalculateLLR(self):
-    #     dedx = self.GetVecOfVecDouble("prong_dEdXs")
-    #     dedx_dz  = self.GetVecOfVecDouble("prong_dEdXs_dz")
-    #     dEdX_sum = {}
-    #     LLR = 0
-    #     for i in range(min(dedx[0].size(),dedx_dz[0].size())):
-    #         try: 
-    #             dEdX_sum[dedx_dz[0][i]-dedx_dz[0][0]] += dedx[0][i]
-    #         except KeyError:
-    #             dEdX_sum[dedx_dz[0][i]-dedx_dz[0][0]] = dedx[0][i]
-
-    #     #print dEdX_sum
-    #     for i in range(0,20):
-    #         dEdXstep = dEdX_sum.setdefault(i,0)*math.cos(self.prong_axis_vector[0][0])
-    #         LLR += self.GetLLRStep(i,dEdXstep,self.ElectronEnergy()/1e3)
-
-    #     return LLR
-
-    # @staticmethod
-    # def GetLLRStep(dplane,dEdX,energy):
-    #     energy_index = max(2,min(11,int(math.ceil(energy))))
-    #     try:
-    #         prob_e = CVUniverse.GetLLRStep.emap[dplane*12+energy_index]
-    #         prob_g = CVUniverse.GetLLRStep.gmap[dplane*12+energy_index]
-    #     except AttributeError:
-    #         print "get LLR histograms."
-    #         CVUniverse.GetLLRStep.f = ROOT.TFile.Open("{}/macros/Low_Recoil/studies/hist_IA.root".format(os.environ['CCNUEROOT']))
-    #         CVUniverse.GetLLRStep.f2 = ROOT.TFile.Open("{}/macros/Low_Recoil/studies/hist.root".format(os.environ['CCNUEROOT']))
-    #         CVUniverse.GetLLRStep.emap ={}
-    #         CVUniverse.GetLLRStep.gmap ={}
-
-    #         for i in range(0,30):
-    #             for j in range(1,12):
-    #                 CVUniverse.GetLLRStep.emap[i*12+j]= CVUniverse.GetLLRStep.f2.Get("elikelihood{}_{}".format(i,j))
-    #                 CVUniverse.GetLLRStep.gmap[i*12+j]= CVUniverse.GetLLRStep.f2.Get("glikelihood{}_{}".format(i,j))
-
-    #         return CVUniverse.GetLLRStep(dplane,dEdX,energy)
-
-    #     except KeyError:
-    #         #print dplane, energy_index, energy
-    #         #print self.event.ShortName()
-    #         return 0
-
-    #     pe = max(prob_e.GetBinContent(prob_e.FindBin(dEdX)),1e-5)
-    #     pg = max(prob_g.GetBinContent(prob_g.FindBin(dEdX)),1e-5)
-    #     #print pe,pg
-
-    #     return -math.log(pe)+math.log(pg)
 class CVSystematicUniverse(ROOT.PythonMinervaUniverse, CVUniverse):
     def __init__(self,chain,nsigma):
         #self.weight = None
@@ -745,6 +689,32 @@ class GenieFaCCQEUniverse(ROOT.PlotUtils.GenieFaCCQEUniverse(ROOT.PythonMinervaU
         else:
             return [GenieFaCCQEUniverse(chain,i,-1) for i in OneSigmaShift]
 
+class GenieNormCCResUniverse(ROOT.PlotUtils.GenieNormCCResUniverse(ROOT.PythonMinervaUniverse),CVUniverse):
+    def __init__(self,chain,nsigma):
+        super(GenieNormCCResUniverse,self).__init__(chain,nsigma)
+        super(ROOT.PlotUtils.GenieNormCCResUniverse(ROOT.PythonMinervaUniverse),self).InitWithoutSuper(chain,nsigma)
+
+    @staticmethod
+    def GetSystematicsUniverses(chain ):
+        return [GenieNormCCResUniverse(chain,i) for i in OneSigmaShift]
+
+class GenieMaResUniverse(ROOT.PlotUtils.GenieMaResUniverse(ROOT.PythonMinervaUniverse),CVUniverse):
+    def __init__(self,chain,nsigma):
+        super(GenieMaResUniverse,self).__init__(chain,nsigma)
+        super(ROOT.PlotUtils.GenieMaResUniverse(ROOT.PythonMinervaUniverse),self).InitWithoutSuper(chain,nsigma)
+
+    @staticmethod
+    def GetSystematicsUniverses(chain ):
+        return [GenieMaResUniverse(chain,i) for i in OneSigmaShift]
+
+class GenieMvResUniverse(ROOT.PlotUtils.GenieMvResUniverse(ROOT.PythonMinervaUniverse),CVUniverse):
+    def __init__(self,chain,nsigma):
+        super(GenieMvResUniverse,self).__init__(chain,nsigma)
+        super(ROOT.PlotUtils.GenieMvResUniverse(ROOT.PythonMinervaUniverse),self).InitWithoutSuper(chain,nsigma)
+
+    @staticmethod
+    def GetSystematicsUniverses(chain ):
+        return [GenieMvResUniverse(chain,i) for i in OneSigmaShift]
 
 # I don't think nu_e analysis need minos shift
 # class MinosUniverse(ROOT.PlotUtils.GenieUniverse(ROOT.PythonMinervaUniverse), CVUniverse, object):
@@ -829,26 +799,13 @@ class LowQ2PionUniverseAlt(CVUniverse):
     def GetSystematicsUniverses(chain):
         return [LowQ2PionUniverseAlt(chain,i) for i in SystematicsConfig.LowQ2PiWeightSysChannel]
 
-class MuonUniverseMinerva(ROOT.PlotUtils.MuonUniverseMinerva(ROOT.PythonMinervaUniverse),CVUniverse):
-    def __init__(self,chain,nsigma):
-        super(MuonUniverseMinerva,self).__init__(chain,nsigma)
-        super(ROOT.PlotUtils.MuonUniverseMinerva(ROOT.PythonMinervaUniverse),self).InitWithoutSuper(chain,nsigma)
+#muon universe is not needed for nu_e analysis, so I commented it out.
+#class MuonUniverseMinerva(ROOT.PlotUtils.MuonUniverseMinerva(ROOT.PythonMinervaUniverse),CVUniverse):
+    
 
 
-    @staticmethod
-    def GetSystematicsUniverses(chain):
-        return [MuonUniverseMinerva(chain,i) for i in OneSigmaShift]
-
-
-class MuonUniverseMinos(ROOT.PlotUtils.MuonUniverseMinos(ROOT.PythonMinervaUniverse),CVUniverse):
-    def __init__(self,chain,nsigma):
-        super(MuonUniverseMinos,self).__init__(chain,nsigma)
-        super(ROOT.PlotUtils.MuonUniverseMinos(ROOT.PythonMinervaUniverse),self).InitWithoutSuper(chain,nsigma)
-
-
-    @staticmethod
-    def GetSystematicsUniverses(chain):
-        return [MuonUniverseMinos(chain,i) for i in OneSigmaShift]
+#class MuonUniverseMinos(ROOT.PlotUtils.MuonUniverseMinos(ROOT.PythonMinervaUniverse),CVUniverse):
+    
 
 ###########################################################################
 class ElectronEnergyShiftUniverse(CVSystematicUniverse):
@@ -904,31 +861,68 @@ class ElectronAngleShiftUniverse(CVSystematicUniverse):
 
 
 ###########################################################################
-class BirksShiftUniverse(CVSystematicUniverse):
-    def __init__(self,chain, nsigma):
-        super(BirksShiftUniverse,self).__init__(chain, nsigma)
+class ElectronEnergyScaleUniverse(CVSystematicUniverse):
+    def __init__(self, chain, nsigma):
+        super(ElectronEnergyScaleUniverse, self).__init__(chain, nsigma)
 
-    @property
-    def prong_part_score(self):
-        return self.prong_part_score_BirkUP if self.nsigma>0 else self.prong_part_score_BirkDOWN
+    def _scale_factor(self):
+        return 1.0 + self.nsigma * SystematicsConfig.ELECTRON_ENERGY_SCALE
 
-    @property
-    def prong_dEdXMeanFrontTracker(self):
-        return self.prong_dEdXMeanFrontTracker_BirkUP if self.nsigma>0 else self.prong_dEdXMeanFrontTracker_BirkDOWN
+    def ElectronP3D_det(self):
+        """
+        Apply a global ±1σ electron energy/momentum scale shift
+        to the corrected detector-coordinate electron momentum.
 
-    @property
-    def prong_NonMIPClusFrac(self):
-        return self.prong_NonMIPClusFrac_BirkUP if self.nsigma>0 else self.prong_NonMIPClusFrac_BirkDOWN
+        This makes ElectronEnergy(), ElectronP3D(), and EN4 all see
+        the same shifted reconstructed lepton energy.
+        """
+        p = super(ElectronEnergyScaleUniverse, self).ElectronP3D_det()
+        return p * self._scale_factor()
+
+    def ElectronP3D_det_noEMshift(self):
+        """
+        Apply the same global scale to the no-EM-shift momentum used by
+        ElectronEnergyRaw() and leakage-related correction paths.
+        """
+        p = super(ElectronEnergyScaleUniverse, self).ElectronP3D_det_noEMshift()
+        return p * self._scale_factor()
 
     def ShortName(self):
-        return "birks"
+        return "electron_scale"
 
     def LatexName(self):
-        return "Birk's Constant"
+        return "Electron Energy Scale"
 
     @staticmethod
-    def GetSystematicsUniverses(chain ):
-        return [BirksShiftUniverse(chain, i) for i in OneSigmaShift]
+    def GetSystematicsUniverses(chain):
+        return [ElectronEnergyScaleUniverse(chain, i) for i in OneSigmaShift]
+
+#This one always failed in p4, so I commented it out.
+#class BirksShiftUniverse(CVSystematicUniverse):
+#    def __init__(self,chain, nsigma):
+#        super(BirksShiftUniverse,self).__init__(chain, nsigma)
+
+#    @property
+#    def prong_part_score(self):
+#        return self.prong_part_score_BirkUP if self.nsigma>0 else self.prong_part_score_BirkDOWN
+
+#    @property
+#    def prong_dEdXMeanFrontTracker(self):
+#        return self.prong_dEdXMeanFrontTracker_BirkUP if self.nsigma>0 else self.prong_dEdXMeanFrontTracker_BirkDOWN
+
+#    @property
+#    def prong_NonMIPClusFrac(self):
+#        return self.prong_NonMIPClusFrac_BirkUP if self.nsigma>0 else self.prong_NonMIPClusFrac_BirkDOWN
+
+#    def ShortName(self):
+#        return "birks"
+
+#    def LatexName(self):
+#        return "Birk's Constant"
+
+#    @staticmethod
+#    def GetSystematicsUniverses(chain ):
+#        return [BirksShiftUniverse(chain, i) for i in OneSigmaShift]
 
 ###########################################################################
 
@@ -1068,30 +1062,10 @@ class LeakageUniverse(CVSystematicUniverse):
     @staticmethod
     def GetSystematicsUniverses(chain):
         return [LeakageUniverse(chain,i) for i in OneSigmaShift]
-
-class BkgTuneUniverse(CVSystematicUniverse):
-    def __init__(self,chain,nsigma,s):
-        super(BkgTuneUniverse,self).__init__(chain,nsigma)
-        if s == "FHCPt_tune1":
-            self.pcweighter = pcweight.FHCPtTuningWeightAlt()
-        elif s == "FHCPt_tune2":
-            self.pcweighter = pcweight.FHCPtTuningWeight()
-        else:
-            raise ValueError("Unknown bkgtune method: {}".format(s))
-
-    def IsVerticalOnly(self):
-        return True
-
-    def ShortName(self):
-        return "bkg_tune"
-
-    def LatexName(self):
-        return "Background Tune strategy"
-
-    @staticmethod
-    def GetSystematicsUniverses(chain):
-         return [BkgTuneUniverse(chain,1,i) for i in ["FHCPt_tune1","FHCPt_tune2"]]
-
+    
+#This analysis donot have a background tune
+#class BkgTuneUniverse(CVSystematicUniverse):
+    
 
 def GetAllSystematicsUniverses(chain,is_data,is_pc =False,exclude=None,playlist=None):
     #use list because I want to control the order, process cv first, then vertical shifts, then lateral shifts
@@ -1104,12 +1078,10 @@ def GetAllSystematicsUniverses(chain,is_data,is_pc =False,exclude=None,playlist=
     else:
         #append cv universe
         universes.append(CVSystematicUniverse(chain,0))
-        
         #Set Playlist, only MC cares about playlist
         if playlist is None:
             #attempt guess playlist from the chain
             playlist = Utilities.PlaylistLookup(chain.GetValue("mc_run",0))
-
         if not is_pc:
             CVSystematicUniverse.SetPlaylist(playlist)
             #Set NuE constraint
@@ -1122,80 +1094,76 @@ def GetAllSystematicsUniverses(chain,is_data,is_pc =False,exclude=None,playlist=
         CVSystematicUniverse.SetAnalysisNuPDG(SystematicsConfig.AnaNuPDG)
 
         #Set NonResPi weight
-        CVSystematicUniverse.SetNonResPiReweight(SystematicsConfig.NonResPi)
+        CVSystematicUniverse.SetNonResPiReweight(True)
         CVSystematicUniverse.SetDeuteriumGeniePiTune(False)
         CVSystematicUniverse.SetZExpansionFaReweight(bool(SystematicsConfig.NumZExpansionUniverses))
         CVSystematicUniverse.SetNFluxUniverses(SystematicsConfig.NUM_FLUX_UNIVERSE)
         CVSystematicUniverse.RPAMaterials(True)
         if chain.GetTree().GetName() == "Truth":
             CVSystematicUniverse.SetTruth(True)
-        """         
-###         Start commented section for systematics
+                 
+#         Start commented section for systematics
         if exclude is None or "all" not in exclude:
 
-            PlotUtils.MinervaUniverse.RPAMaterials(True)#
-##           Vertical shift first to skip some cut calculation
-###           Flux universe
+#           Vertical shift first to skip some cut calculation
+#           Flux universe
             universes.extend(FluxUniverse.GetSystematicsUniverses(chain ))
 #
-###           Genie universe
+#           Genie universe
             universes.extend(GenieUniverse.GetSystematicsUniverses(chain ))
             universes.extend(GenieRvx1piUniverse.GetSystematicsUniverses(chain ))
             universes.extend(GenieFaCCQEUniverse.GetSystematicsUniverses(chain ))
-#
-###           2p2h universes
+            universes.extend(GenieMaResUniverse.GetSystematicsUniverses(chain ))
+            universes.extend(GenieMvResUniverse.GetSystematicsUniverses(chain ))
+            universes.extend(GenieNormCCResUniverse.GetSystematicsUniverses(chain ))
+
+#           2p2h universes
             universes.extend(Universe2p2h.GetSystematicsUniverses(chain ))
 #
-###           RPA universe:
+#           RPA universe:
             universes.extend(RPAUniverse.GetSystematicsUniverses(chain ))
 #
-###            LowQ2PionUniverse
+#            LowQ2PionUniverse
             universes.extend(LowQ2PionUniverse.GetSystematicsUniverses(chain))
-##            universes.extend(LowQ2PionUniverseAlt.GetSystematicsUniverses(chain ))
-#
-###           birk shift universe
-####            universes.extend(BirksShiftUniverse.GetSystematicsUniverses(chain ))
-#
-###           MKModelUniverse
+#           universes.extend(LowQ2PionUniverseAlt.GetSystematicsUniverses(chain ))
+
+#           birk shift universe
+#            universes.extend(BirksShiftUniverse.GetSystematicsUniverses(chain ))
+
+#           MKModelUniverse
             universes.extend(MKModelUniverse.GetSystematicsUniverses(chain ))
-#
-###           FSIWeighUniverse
+
+#           FSIWeighUniverse
             universes.extend(FSIWeightUniverse.GetSystematicsUniverses(chain ))
-#
-###           SuSAValenciaUniverse
+
+#           SuSAValenciaUniverse
             universes.extend(SusaValenciaUniverse.GetSystematicsUniverses(chain ))
-#
-###           hadron reweight shifting universe
+
+#           hadron reweight shifting universe
             universes.extend(GeantHadronUniverse.GetSystematicsUniverses(chain ))
-#
-###           bkgtune universe
-##            universes.extend(BkgTuneUniverse.GetSystematicsUniverses(chain ))
-#
-###           target mass universe
+
+#           bkgtune universe
+#            universes.extend(BkgTuneUniverse.GetSystematicsUniverses(chain ))
+
+#           target mass universe
             universes.extend(TargetMassUniverse.GetSystematicsUniverses(chain ))
-#
-###            #Lateral Universes:
-###            #Electron momentum universe
-            #if abs(SystematicsConfig.AnaNuPDG)==12:
-###         #       #Electron energy universe
+
+#           Lateral Universes:
+#           Electron momentum universe
+#           Electron energy universe
             universes.extend(ElectronEnergyShiftUniverse.GetSystematicsUniverses(chain ))
-###                #Electron angle universe
+#           Electron angle universe
             universes.extend(ElectronAngleShiftUniverse.GetSystematicsUniverses(chain ))
-            #elif abs(SystematicsConfig.AnaNuPDG)==14:
-            #    universes.extend(MuonUniverseMinerva.GetSystematicsUniverses(chain ))
-            #    universes.extend(MuonUniverseMinos.GetSystematicsUniverses(chain ))
-            #else:
-            #    raise ValueError ("AnaNuPDG should be \pm 12 or 14, but you set {}".format(SystematicsConfig.AnaNuPDG))
-###
-###            # #beam angle shift universe
+#
+#           beam angle shift universe
             universes.extend(BeamAngleShiftUniverse.GetSystematicsUniverses(chain ))
-####            #particle response shift universe
+#           particle response shift universe
             universes.extend(ResponseUniverse.GetSystematicsUniverses(chain ))
-####            #leakage universe
+#           leakage universe
             universes.extend(LeakageUniverse.GetSystematicsUniverses(chain ))
-        """    
-#    # End commented section for systematics
-    # Group universes in dict.
+            
+#   End commented section for systematics
+#    Group universes in dict.
     univ_dict = OrderedDict()
     for univ in universes:
         univ_dict.setdefault(univ.ShortName(), []).append(univ)
@@ -1212,12 +1180,51 @@ def GetAllSystematicsUniverses(chain,is_data,is_pc =False,exclude=None,playlist=
     return univ_dict
 
 #code for testing new cv universe.
-#if __name__ == "__main__":
-#
-#    #path = "/minerva/data/users/hsu/merged_files/merged-1558038217.root"
-#    #path = "/pnfs/minerva/persistent/users/jyhan/NuECCQE/v21r1p1_recoilE_final/mcme1A/grid/central_value/minerva/ana/v21r1p1/00/11/00/17/SIM_minerva_00110017_Subruns_0325_NuECCQE_Ana_Tuple_v21r1p1.root"
-#    path = "/pnfs/minerva/persistent/DataPreservation/p4/FullDetector/Merged_mc_ana_me1A_DualVertex_p4/MasterAnaDev_mc_AnaTuple_run00110000_Playlist.root"
-#    chain = ROOT.TChain("MasterAnaDev")
+
+if __name__ == "__main__":
+    import ROOT
+    import PlotUtils
+    import tools
+    from tools import Utilities
+    from tools import pcweight
+    from tools.KinematicsCalculator import KinematicsCalculator
+    from tools.EventClassification import EventClassifier
+    
+    #path = "/minerva/data/users/hsu/merged_files/merged-1558038217.root"
+    #path = "/pnfs/minerva/persistent/users/jyhan/NuECCQE/v21r1p1_recoilE_final/mcme1A/grid/central_value/minerva/ana/v21r1p1/00/11/00/17/SIM_minerva_00110017_Subruns_0325_NuECCQE_Ana_Tuple_v21r1p1.root"
+    path = "/pnfs/minerva/persistent/DataPreservation/p4/FullDetector/Merged_mc_ana_me1A_DualVertex_p4/MasterAnaDev_mc_AnaTuple_run00110000_Playlist.root"
+
+    chain = ROOT.TChain("MasterAnaDev")
+    chainWrapper = PlotUtils.ChainWrapper("MasterAnaDev")
+    chainWrapper.Add(path)
+    chainWrapper.GetValue("prong_part_score", 0)   # warm-up read, see note (1) below
+
+    univ_dict = GetAllSystematicsUniverses(chainWrapper, is_data=False)
+    cv = univ_dict["cv"][0] if "cv" in univ_dict else list(univ_dict.values())[0][0]
+
+    kin_cal = KinematicsCalculator()      
+    classifier = EventClassifier() 
+
+    for name, univ_list in univ_dict.items():
+        for univ in univ_list:
+            univ.LoadTools(kin_cal, classifier)
+
+    entry = 6
+    for name, univ_list in univ_dict.items():
+        for univ in univ_list:
+            univ.SetEntry(entry)
+            classifier.Classify(univ)
+            cv.SetEntry(entry)
+            classifier.Classify(cv)
+            w_shift = univ.GetWeight()
+            w_cv = cv.GetWeight()
+            e_shift = univ.ElectronEnergy()
+            e_cv = cv.ElectronEnergy()
+            ratio = w_shift / w_cv if w_cv != 0 else float("nan")   # note (2)
+            print(f"{name:25s} nsigma={univ.nsigma!s:>6} "
+                  f"weight_ratio={ratio:.4f} "
+                  f"dE={e_shift - e_cv:+.3f} MeV")
+            
 #    chainWrapper = PlotUtils.ChainWrapper("MasterAnaDev")
 #    chain.Add(path)
 #    chainWrapper.Add(path)
@@ -1245,7 +1252,8 @@ def GetAllSystematicsUniverses(chain,is_data,is_pc =False,exclude=None,playlist=
 
 
 #    #hist = PlotUtils.HistWrapper(ROOT.PythonMinervaUniverse)("name","title",5,0,10,map)  
-     
+
+""" 
 if __name__ == "__main__":
     import traceback
     #path = "/exp/minerva/data/users/hsu/merged_files/merged-1558038217.root"
@@ -1290,7 +1298,7 @@ if __name__ == "__main__":
     #        weight = univ.GetWeight(False)
     #        print(univ,weight)
     #    print("")
-"""
+
 if __name__ == "__main__":
     import ROOT
     from ROOT import PlotUtils
@@ -1343,7 +1351,7 @@ if __name__ == "__main__":
         print(f"-> RPA Weight via universe wrapper (PDG 14): {wgt_numu}")
         print(f"-> Low-level Tool directly (Forced nu_mu 14): {wgt_tool_numu}")
         print(f"-> Low-level Tool directly (Forced nu_e  12): {wgt_tool_nue}")
-"""
+
 if __name__ == "__main__":
     import ROOT
     from ROOT import PlotUtils
@@ -1413,4 +1421,4 @@ if __name__ == "__main__":
     else:
         print("Could not find a nu_mu event in this short scan range.")
 
-
+"""
