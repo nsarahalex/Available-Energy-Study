@@ -46,7 +46,7 @@ LEAKAGE_BIAS = 5#MeV
 
 # electron angle uncertainty
 ELECTRON_ANGLE_UNCERTAINTY = 1e-3 # this is muon angular resolution. I am worry about this.
-
+ELECTRON_ENERGY_SCALE = 0.01 # 1% effect from pi0 mass
 
 # Genie knobs
 GENIE_UNIVERSES = [

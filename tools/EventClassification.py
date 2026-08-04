@@ -145,8 +145,8 @@ class EventClassifier(object):
             if func(self.tree):
                 self.truth_class = sig_def
                 #print(f"Event {self.tree.GetEntry()}: {self.truth_class}")
-                if self.truth_class == "CCPi0":
-                   print("ev_run=",self.tree.ev_run, "ev_subrun=",self.tree.ev_subrun,"ev_gate=",self.tree.ev_gate, "mc_run=", self.tree.mc_run, "mc_subrun=", self.tree.mc_subrun)
+                #if self.truth_class == "CCPi0":
+                #   print("ev_run=",self.tree.ev_run, "ev_subrun=",self.tree.ev_subrun,"ev_gate=",self.tree.ev_gate, "mc_run=", self.tree.mc_run, "mc_subrun=", self.tree.mc_subrun)
                 break
 
         if self.truth_class in EXTRA_OTHER:

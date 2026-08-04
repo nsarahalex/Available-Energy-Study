@@ -64,10 +64,8 @@ def plotRecoKin(mc, chainwrapper, outfile):
                 eventClassifier.Classify(universe)
             if eventClassifier.side_band is not None or eventClassifier.is_true_signal:
                 event = eventClassifier.tree
-                if eventClassifier.truth_class == "CCPi0":
-                    print(eventClassifier.side_band)
-                    print(eventClassifier.truth_class, "event number = ", event.GetEntry())
-                    print("ev_run=",event.ev_run, "ev_subrun=",event.ev_subrun,"ev_gate=",event.ev_gate, "mc_run=", event.mc_run, "mc_subrun=", event.mc_subrun)
+                if universe.ShortName() =="cv" and eventClassifier.truth_class == "CCPi0":
+                    print("Sideband", eventClassifier.side_band,"Truth cat=", eventClassifier.truth_class, "event number =", event.GetEntry(),"eventid = ",event.eventID )
                 for entry in Plots:
                     entry.Process(universe)
 
